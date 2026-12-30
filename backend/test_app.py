@@ -92,7 +92,7 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json["id"], registration_id)
         query.delete.assert_called_once_with()
-        self.assertEqual(query.eq.call_count, 2)
+        self.assertEqual(query.eq.call_count, 6)
 
     def test_deregister_reports_rls_block_when_row_is_still_visible(self):
         registration_id = str(uuid4())
