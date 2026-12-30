@@ -70,7 +70,27 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.headers["Access-Control-Allow-Origin"], "*")
         self.assertIn("POST", response.headers["Access-Control-Allow-Methods"])
+        self.assertIn("DELETE", response.headers["Access-Control-Allow-Methods"])
         self.assertIn("Content-Type", response.headers["Access-Control-Allow-Headers"])
+
+    def test_deregister_requires_student_id(self):
+        response = self.client.delete(f"/api/registrations/{uuid4()}")
+        self.assertEqual(response.status_code, 400)
+
+    def test_deregister_deletes_matching_registration(self):
+        registration_id = str(uuid4())
+        row = {"id": registration_id, **self.body, "created_at": "2026-01-01T00:00:00Z"}
+        query = self.table.delete.return_value
+        query.eq.return_value = query
+        query.select.return_value = query
+        query.execute.return_value = SimpleNamespace(data=[row])
+        response = self.client.delete(
+            f"/api/registrations/{registration_id}?user_id={self.body['user_id']}"
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["id"], registration_id)
+        self.table.delete.assert_called_once_with()
+        self.assertEqual(query.eq.call_count, 2)
 
 
 class StartupTests(unittest.TestCase):

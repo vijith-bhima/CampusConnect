@@ -19,7 +19,7 @@ function check(result) {
   return result.data;
 }
 async function api(path, options = {}) {
-  const response = await fetch(`${base}${path}`, { ...options, signal: AbortSignal.timeout(65000), headers: { 'Content-Type': 'application/json', ...options.headers } });
+  const response = await fetch(`${base}${path}`, { ...options, signal: AbortSignal.timeout(65000), headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...options.headers } });
   const data = await response.json().catch(() => null);
   if (!response.ok) throw new Error(data?.error || `The API returned ${response.status}. Please try again.`);
   return data;
@@ -45,10 +45,11 @@ export const register = (userId, eventId) => api('/api/registrations', { method:
 export const loadMyRegistrations = (userId) => api(`/api/me/registrations?user_id=${encodeURIComponent(userId)}`);
 export const loadAttendees = (eventId) => api(`/api/events/${encodeURIComponent(eventId)}/registrations`);
 export async function deregister(registration, userId) {
-  const rows = check(await db.from('registrations').delete().eq('id', registration.id).eq('user_id', userId).select('id'));
-  if (!rows.length) throw new Error('This registration no longer exists or cannot be removed. Refresh and try again.');
+  if (!registration?.id || !userId) throw new Error('A valid registration and student are required. Refresh and try again.');
+  return api(`/api/registrations/${encodeURIComponent(registration.id)}?user_id=${encodeURIComponent(userId)}`, { method: 'DELETE' });
 }
 export async function saveEvent(form, organizerId, eventId, count = 0) {
+  if (!db) throw new Error('Supabase is not configured. Set the Vercel Supabase environment variables and redeploy.');
   const values = validateEvent(form, count);
   const query = eventId
     ? db.from('events').update(values).eq('id', eventId).eq('organizer_id', organizerId)
@@ -58,10 +59,12 @@ export async function saveEvent(form, organizerId, eventId, count = 0) {
   return rows[0];
 }
 export async function closeEvent(eventId, organizerId) {
+  if (!db) throw new Error('Supabase is not configured. Set the Vercel Supabase environment variables and redeploy.');
   const rows = check(await db.from('events').update({ status: 'closed' }).eq('id', eventId).eq('organizer_id', organizerId).select('id'));
   if (!rows.length) throw new Error('The event could not be closed. Refresh and try again.');
 }
 export async function deleteEvent(eventId, organizerId) {
+  if (!db) throw new Error('Supabase is not configured. Set the Vercel Supabase environment variables and redeploy.');
   // The database trigger removes registrations in the same transaction.
   const rows = check(await db.from('events').delete().eq('id', eventId).eq('organizer_id', organizerId).select('id'));
   if (!rows.length) throw new Error('The event could not be deleted. Refresh and try again.');

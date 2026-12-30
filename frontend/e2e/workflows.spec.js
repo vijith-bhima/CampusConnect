@@ -19,6 +19,12 @@ test.beforeEach(async ({ page }) => {
       if (data.registrations.some((r) => r.user_id === body.user_id && r.event_id === body.event_id)) { status = 409; result = { error: 'Already registered' }; }
       else if (event.status !== 'open' || event.capacity !== null && data.registrations.filter((r) => r.event_id === event.id).length >= event.capacity) { status = 409; result = { error: 'Event is full or closed' }; }
       else { result = { ...body, id: crypto.randomUUID(), created_at: new Date().toISOString() }; data.registrations.push(result); status = 201; }
+    } else if (url.pathname.startsWith('/api/registrations/') && method === 'DELETE') {
+      const id = url.pathname.split('/').pop();
+      const studentId = url.searchParams.get('user_id');
+      const registration = data.registrations.find((r) => r.id === id && r.user_id === studentId);
+      if (!registration) { status = 404; result = { error: 'Registration not found' }; }
+      else { result = registration; data.registrations = data.registrations.filter((r) => r.id !== id); }
     } else {
       const table = url.pathname.split('/').pop();
       if (!(table in data)) return route.fulfill({ status: 404, headers, json: { error: 'Unknown route' } });
@@ -41,12 +47,12 @@ test('student registration, full capacity, user switching, and cancellation', as
   await expect(page.getByRole('status').filter({ hasText: 'You’re registered' })).toBeVisible();
   await expect(page.getByText('0 seats left', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: /My Registrations/ }).click();
-  await expect(page.getByRole('button', { name: 'Deregister', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Cancel registration', exact: true })).toBeVisible();
   await page.getByLabel('Current user').selectOption(other.id);
   await expect(page.getByRole('button', { name: 'Event full' })).toBeDisabled();
   await page.getByLabel('Current user').selectOption(student.id);
-  await page.getByRole('button', { name: 'Deregister', exact: true }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Deregister', exact: true }).click();
+  await page.getByRole('button', { name: 'Cancel registration', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Confirm deregistration', exact: true }).click();
   await expect(page.getByText('1 seats left', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Register now', exact: true })).toBeEnabled();
 });

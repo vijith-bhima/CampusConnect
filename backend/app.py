@@ -25,7 +25,7 @@ REGISTRATION = "id,user_id,event_id,created_at"
 def allow_cross_origin(response):
     if request.path.startswith("/api/"):
         response.headers["Access-Control-Allow-Origin"] = "*"
-        response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, DELETE, OPTIONS"
         response.headers["Access-Control-Allow-Headers"] = "Content-Type"
     return response
 
@@ -131,6 +131,23 @@ def register():
     }
     result = supabase.table("registrations").insert(registration).execute()
     return jsonify(result.data[0]), 201
+
+
+@app.delete("/api/registrations/<uuid:registration_id>")
+def deregister(registration_id):
+    """Cancel one registration through the same Supabase client as registration."""
+    user_id = parse_id(request.args.get("user_id"))
+    if not user_id:
+        return {"error": "Provide a valid user_id UUID in the query string"}, 400
+
+    result = (
+        supabase.table("registrations").delete()
+        .eq("id", str(registration_id)).eq("user_id", user_id)
+        .select(REGISTRATION).execute()
+    )
+    if not result.data:
+        return {"error": "Registration not found or could not be deleted"}, 404
+    return jsonify(result.data[0])
 
 
 @app.get("/api/me/registrations")
