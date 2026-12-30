@@ -67,9 +67,9 @@ For a manually created **Web Service**, use these equivalent settings:
 | Setting | Value |
 | --- | --- |
 | Runtime | Python |
-| Root Directory | Leave blank (repository root) |
-| Build Command | `pip install -r backend/requirements.txt` |
-| Start Command | `gunicorn --chdir backend app:app --bind 0.0.0.0:$PORT --workers 1 --access-logfile - --error-logfile -` |
+| Root Directory | `backend` |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --access-logfile - --error-logfile -` |
 | Health Check Path | `/health` |
 | Environment | Both Supabase variables listed above |
 

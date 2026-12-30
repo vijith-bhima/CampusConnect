@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HackFest 2026 — Participants — CampusConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#18181B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#27272A',
+        'primary-container': '#F4F4F5',
+        'on-primary-container': '#18181B',
+        'secondary': '#FF5C35',
+        'on-secondary': '#171717',
+        'secondary-hover': '#E84E28',
+        'secondary-container': '#FFF0EB',
+        'on-secondary-container': '#9A2B11',
+        'background': '#FAFAF9',
+        'on-background': '#171717',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-container-low': '#F5F5F4',
+        'surface-container': '#F0F0EE',
+        'surface-container-high': '#E8E8E6',
+        'on-surface-variant': '#636360',
+        'outline': '#E8E8E6',
+        'outline-variant': '#D4D4D0',
+        'success': '#16825D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#F59E0B',
+        'on-warning': '#171717',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'info': '#27272A',
+        'info-container': '#F4F4F5',
+        'on-info-container': '#18181B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.005em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Organizer Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 shrink-0 bg-surface border-r border-outline min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-5 flex items-center justify-between border-b border-outline">
+          <a href="../organizer-dashboard/OrganizerDashboard.html" class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-md bg-primary inline-flex items-center justify-center text-on-primary shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15.5 6.5C14.1 5.2 12.2 4.5 10.2 4.5C6.2 4.5 3 7.7 3 11.7C3 15.7 6.2 18.9 10.2 18.9C12.2 18.9 14.1 18.2 15.5 16.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+                <path d="M20.5 8.5C19.4 7.5 17.9 6.9 16.3 6.9C12.9 6.9 10.2 9.6 10.2 13C10.2 16.4 12.9 19.1 16.3 19.1C17.9 19.1 19.4 18.5 20.5 17.5" stroke="#FF5C35" stroke-width="2.4" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tracking-tight">CampusConnect</span>
+          </a>
+        </div>
+
+        <nav aria-label="Organizer navigation" class="p-3 flex flex-col gap-1">
+          <a href="../organizer-dashboard/OrganizerDashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../organizer-dashboard/OrganizerDashboard.html#my-events" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
+            <span>My Events</span>
+          </a>
+          <a href="../create-event/CreateEvent.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+            <span>Create Event</span>
+          </a>
+          <a href="../event-participants/EventParticipants.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span>Participants</span>
+          </a>
+          <a href="../organizer-dashboard/OrganizerDashboard.html#analytics" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+            <span>Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline">
+        <div class="flex items-center gap-3 px-1">
+          <div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container font-title text-title-sm flex items-center justify-center shrink-0">DP</div>
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-on-surface">Diya Patel</p>
+            <p class="text-body-sm text-on-surface-variant">Web &amp; Coding Club</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-surface border-b border-outline px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <a href="../organizer-dashboard/OrganizerDashboard.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-outline bg-surface hover:bg-surface-container-low text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Back</span>
+          </a>
+          <h1 class="font-title text-title-lg text-on-surface">HackFest 2026 — Participants</h1>
+        </div>
+
+        <div role="tablist" aria-label="Role switcher" class="inline-flex items-center gap-1 p-1 bg-surface-container rounded-md border border-outline">
+          <a href="../student-dashboard/StudentDashboard.html" role="tab" aria-selected="false" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-on-surface hover:text-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+            <span class="hidden sm:inline">Student</span>
+          </a>
+          <a href="../organizer-dashboard/OrganizerDashboard.html" role="tab" aria-selected="true" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">calendar_month</span>
+            <span class="hidden sm:inline">Organizer</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html" role="tab" aria-selected="false" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-on-surface hover:text-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shield</span>
+            <span class="hidden sm:inline">Admin</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <!-- Event Summary Strip -->
+        <section class="bg-surface border border-outline rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <img src="images/image_1.png" alt="HackFest 2026" class="w-16 h-16 rounded-lg object-cover shrink-0">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h2 class="font-headline text-headline-sm text-on-surface">HackFest 2026 — Participants</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Registration Open</span>
+              </div>
+              <p class="text-body-md text-on-surface-variant mt-0.5">Mar 14, 2026 · 9:00 AM · Main Auditorium, Block A</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-outline bg-surface hover:bg-surface-container-low font-label text-label-md text-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Export CSV</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">summarize</span>
+              <span>Download Report</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Monochrome Stats + Capacity Bar -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <article class="bg-surface border border-outline rounded-xl p-5">
+            <p class="font-label text-label-md text-on-surface-variant">Total Registrations</p>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-1">248</p>
+          </article>
+          <article class="bg-surface border border-outline rounded-xl p-5">
+            <p class="font-label text-label-md text-on-surface-variant">Maximum Capacity</p>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-1">300</p>
+          </article>
+          <article class="bg-surface border border-outline rounded-xl p-5">
+            <p class="font-label text-label-md text-on-surface-variant">Seats Remaining</p>
+            <p class="font-headline text-headline-lg text-on-secondary-container tabular-nums mt-1">52</p>
+          </article>
+          <article class="bg-surface border border-outline rounded-xl p-5">
+            <p class="font-label text-label-md text-on-surface-variant">Attendance Checked-In</p>
+            <p class="font-headline text-headline-lg text-on-success-container tabular-nums mt-1">186</p>
+          </article>
+        </section>
+
+        <section class="bg-surface border border-outline rounded-xl p-5 flex flex-col gap-2">
+          <div class="flex items-center justify-between text-label-md font-label tabular-nums">
+            <span class="text-on-surface">Registration Capacity Progress</span>
+            <span class="text-on-secondary-container">248 / 300 (82.7%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+            <div class="h-full bg-secondary rounded-full" style="width: 82.7%;"></div>
+          </div>
+        </section>
+
+        <!-- Toolbar + Participant Table -->
+        <section class="bg-surface border border-outline rounded-xl overflow-hidden">
+          <div class="p-4 border-b border-outline flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3 flex-1">
+              <div class="relative flex items-center min-w-[240px] flex-1 max-w-sm">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input id="participant-search" type="search" placeholder="Search name, email, or student ID..." class="w-full pl-9 pr-3 py-2 rounded-md border border-outline bg-surface-container-low text-body-md focus:bg-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 focus:outline-none">
+              </div>
+              <select aria-label="Department filter" class="py-2 px-3 rounded-md border border-outline bg-surface-container-low text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20">
+                <option>All Departments</option>
+                <option>Computer Science</option>
+                <option>Electrical</option>
+                <option>Design (IDC)</option>
+              </select>
+              <select aria-label="Academic year filter" class="py-2 px-3 rounded-md border border-outline bg-surface-container-low text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20">
+                <option>All Years</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+              </select>
+              <select aria-label="Attendance status filter" class="py-2 px-3 rounded-md border border-outline bg-surface-container-low text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20">
+                <option>All Statuses</option>
+                <option>Present</option>
+                <option>Registered</option>
+              </select>
+            </div>
+            <button type="button" id="bulk-present-btn" class="px-3.5 py-2 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md transition-colors">
+              Mark Selected Present
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline">
+                <tr>
+                  <th scope="col" class="w-12 px-4 py-3"><input type="checkbox" aria-label="Select all" class="rounded-sm border-outline-variant text-primary"></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Participant</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Student ID</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Department</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Year</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Registered</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Attendance</th>
+                  <th scope="col" class="px-4 py-3 text-right font-label text-label-md text-on-surface-variant">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="participant-tbody" class="divide-y divide-outline text-body-md">
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-4 py-3.5"><input type="checkbox" class="row-check rounded-sm border-outline-variant text-primary"></td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-3">
+                      <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-title text-label-md flex items-center justify-center shrink-0">AS</span>
+                      <div>
+                        <p class="font-title text-title-sm text-on-surface">Aarav Sharma</p>
+                        <p class="text-body-sm text-on-surface-variant">aarav.s@campus.edu.in</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 tabular-nums text-on-surface">23B1042</td>
+                  <td class="px-4 py-3.5 text-on-surface-variant">Computer Science</td>
+                  <td class="px-4 py-3.5 text-on-surface-variant">3rd Year</td>
+                  <td class="px-4 py-3.5 text-on-surface-variant tabular-nums">Mar 02, 2026</td>
+                  <td class="px-4 py-3.5"><span class="status-pill px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Present</span></td>
+                  <td class="px-4 py-3.5 text-right"><button type="button" class="mark-btn text-label-md font-label text-on-surface hover:text-on-secondary-container">Details</button></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-4 py-3.5"><input type="checkbox" class="row-check rounded-sm border-outline-variant text-primary"></td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-3">
+                      <span class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container font-title text-label-md flex items-center justify-center shrink-0">KI</span>
+                      <div>
+                        <p class="font-title text-title-sm text-on-surface">Kavya Iyer</p>
+                        <p class="text-body-sm text-on-surface-variant">kavya.i@campus.edu.in</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 tabular-nums text-on-surface">24B0819</td>
+                  <td class="px-4 py-3.5 text-on-surface-variant">Design (IDC)</td>
+                  <td class="px-4 py-3.5 text-on-surface-variant">2nd Year</td>
+                  <td class="px-4 py-3.5 text-on-surface-variant tabular-nums">Mar 03, 2026</td>
+                  <td class="px-4 py-3.5"><span class="status-pill px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Present</span></td>
+                  <td class="px-4 py-3.5 text-right"><button type="button" class="mark-btn text-label-md font-label text-on-surface hover:text-on-secondary-container">Details</button></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-4 py-3.5"><input type="checkbox" class="row-check rounded-sm border-outline-variant text-primary"></td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-3">
+                      <span class="w-8 h-8 rounded-full bg-surface-container text-on-surface font-title text-label-md flex items-center justify-center shrink-0">RN</span>
+                      <div>
+                        <p class="font-title text-title-sm text-on-surface">Rohan Nair</p>
+                        <p class="text-body-sm text-on-surface-variant">rohan.n@campus.edu.in</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 tabular-nums text-on-surface">22B0311</td>
+                  <td class="px-4 py-3.5 text-on-surface-variant">Electrical</td>
+                  <td class="px-4 py-3.5 text-on-surface-variant">4th Year</td>
+                  <td class="px-4 py-3.5 text-on-surface-variant tabular-nums">Mar 04, 2026</td>
+                  <td class="px-4 py-3.5"><span class="status-pill px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label text-label-sm">Registered</span></td>
+                  <td class="px-4 py-3.5 text-right"><button type="button" class="mark-btn text-label-md font-label text-on-secondary-container hover:underline">Mark Present</button></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-4 py-3.5"><input type="checkbox" class="row-check rounded-sm border-outline-variant text-primary"></td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-3">
+                      <span class="w-8 h-8 rounded-full bg-surface-container text-on-surface font-title text-label-md flex items-center justify-center shrink-0">MK</span>
+                      <div>
+                        <p class="font-title text-title-sm text-on-surface">Meera Krishnan</p>
+                        <p class="text-body-sm text-on-surface-variant">meera.k@campus.edu.in</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 tabular-nums text-on-surface">23M0108</td>
+                  <td class="px-4 py-3.5 text-on-surface-variant">Computer Science</td>
+                  <td class="px-4 py-3.5 text-on-surface-variant">Postgraduate</td>
+                  <td class="px-4 py-3.5 text-on-surface-variant tabular-nums">Mar 05, 2026</td>
+                  <td class="px-4 py-3.5"><span class="status-pill px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label text-label-sm">Registered</span></td>
+                  <td class="px-4 py-3.5 text-right"><button type="button" class="mark-btn text-label-md font-label text-on-secondary-container hover:underline">Mark Present</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="px-5 py-3.5 border-t border-outline flex flex-wrap items-center justify-between gap-3 text-body-sm text-on-surface-variant">
+            <div class="flex items-center gap-2">
+              <span>Rows per page:</span>
+              <select aria-label="Rows per page" class="py-1 px-2 rounded-sm border border-outline bg-surface text-on-surface">
+                <option>10</option>
+                <option>25</option>
+                <option>50</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-3 tabular-nums">
+              <span>1–4 of 248</span>
+              <div class="flex items-center gap-1">
+                <button type="button" aria-label="Previous page" class="p-1.5 rounded-sm border border-outline hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span></button>
+                <button type="button" aria-label="Next page" class="p-1.5 rounded-sm border border-outline hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('bulk-present-btn')?.addEventListener('click', () => {
+      document.querySelectorAll('#participant-tbody tr').forEach(row => {
+        const cb = row.querySelector('.row-check');
+        if (cb && cb.checked) {
+          const pill = row.querySelector('.status-pill');
+          if (pill) {
+            pill.textContent = 'Present';
+            pill.className = 'status-pill px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+          }
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

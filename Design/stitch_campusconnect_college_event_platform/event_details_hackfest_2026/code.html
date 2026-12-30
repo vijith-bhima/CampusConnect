@@ -1,0 +1,483 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HackFest 2026 — CampusConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#18181B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#27272A',
+        'primary-container': '#F4F4F5',
+        'on-primary-container': '#18181B',
+        'secondary': '#FF5C35',
+        'on-secondary': '#171717',
+        'secondary-hover': '#E84E28',
+        'secondary-container': '#FFF0EB',
+        'on-secondary-container': '#9A2B11',
+        'background': '#FAFAF9',
+        'on-background': '#171717',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-container-low': '#F5F5F4',
+        'surface-container': '#F0F0EE',
+        'surface-container-high': '#E8E8E6',
+        'on-surface-variant': '#636360',
+        'outline': '#E8E8E6',
+        'outline-variant': '#D4D4D0',
+        'success': '#16825D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#F59E0B',
+        'on-warning': '#171717',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'info': '#27272A',
+        'info-container': '#F4F4F5',
+        'on-info-container': '#18181B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.005em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (Identical Student Shell) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 shrink-0 bg-surface border-r border-outline min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-5 flex items-center justify-between border-b border-outline">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-md bg-primary inline-flex items-center justify-center text-on-primary shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15.5 6.5C14.1 5.2 12.2 4.5 10.2 4.5C6.2 4.5 3 7.7 3 11.7C3 15.7 6.2 18.9 10.2 18.9C12.2 18.9 14.1 18.2 15.5 16.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+                <path d="M20.5 8.5C19.4 7.5 17.9 6.9 16.3 6.9C12.9 6.9 10.2 9.6 10.2 13C10.2 16.4 12.9 19.1 16.3 19.1C17.9 19.1 19.4 18.5 20.5 17.5" stroke="#FF5C35" stroke-width="2.4" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tracking-tight">CampusConnect</span>
+          </a>
+        </div>
+
+        <nav aria-label="Student navigation" class="p-3 flex flex-col gap-1">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../explore-events/ExploreEvents.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-lg">Explore Events</span>
+          </a>
+          <a href="../student-dashboard/StudentDashboard.html#upcoming-schedule" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+            <span data-design-text-token="label-lg">My Registrations</span>
+          </a>
+          <a href="../explore-events/ExploreEvents.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+            <span data-design-text-token="label-lg">Saved Events</span>
+          </a>
+          <a href="../student-dashboard/StudentDashboard.html#upcoming-schedule" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-lg">Calendar</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline">
+        <div class="flex items-center gap-3 px-1">
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary font-title text-title-sm flex items-center justify-center shrink-0">AS</div>
+          <div class="min-w-0">
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Aarav Sharma</p>
+            <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">B.Tech CSE · Year 3</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Contextual Bar -->
+      <header class="h-16 bg-surface border-b border-outline px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../explore-events/ExploreEvents.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-outline bg-surface hover:bg-surface-container-low text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Back</span>
+          </a>
+          <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 text-body-sm text-on-surface-variant">
+            <a href="../explore-events/ExploreEvents.html" class="hover:text-on-surface">Explore Events</a>
+            <span>/</span>
+            <span class="text-on-surface font-medium">HackFest 2026</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div role="tablist" aria-label="Role switcher" class="inline-flex items-center gap-1 p-1 bg-surface-container rounded-md border border-outline">
+            <a href="../student-dashboard/StudentDashboard.html" role="tab" aria-selected="true" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">school</span>
+              <span class="hidden sm:inline">Student</span>
+            </a>
+            <a href="../organizer-dashboard/OrganizerDashboard.html" role="tab" aria-selected="false" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-on-surface hover:text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_month</span>
+              <span class="hidden sm:inline">Organizer</span>
+            </a>
+            <a href="../admin-dashboard/AdminDashboard.html" role="tab" aria-selected="false" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-on-surface hover:text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shield</span>
+              <span class="hidden sm:inline">Admin</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main class="p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto flex flex-col gap-8">
+        <!-- Cinematic Cover & Title -->
+        <section class="bg-surface border border-outline rounded-xl overflow-hidden">
+          <div class="relative h-64 sm:h-80 bg-surface-container">
+            <img src="images/image_1.png" alt="HackFest 2026 campus hackathon cover" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4 flex items-center gap-2">
+              <button type="button" aria-label="Share event" class="p-2.5 rounded-full bg-surface text-on-surface hover:text-secondary border border-outline">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+              </button>
+              <button type="button" aria-label="Bookmark event" class="p-2.5 rounded-full bg-surface text-on-surface hover:text-secondary border border-outline">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="self-start px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Technology</span>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">HackFest 2026</h1>
+              <div class="flex items-center gap-3 mt-1">
+                <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-title text-title-sm inline-flex items-center justify-center">WC</span>
+                <span data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Organized by <strong class="text-on-surface font-medium">Web &amp; Coding Club</strong></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Two-Column Editorial + Sticky Registration -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Column -->
+          <div class="lg:col-span-8 flex flex-col gap-6">
+            <section class="bg-surface border border-outline rounded-xl p-6 flex flex-col gap-4">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">About the Event</h2>
+              <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-variant text-pretty">
+                HackFest 2026 is our flagship 24-hour inter-departmental campus hackathon bringing together developers, UI/UX designers, and hardware builders to solve real campus and civic challenges.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div class="p-4 rounded-lg bg-surface-container-low border border-outline">
+                  <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface mb-2">What You&#39;ll Learn</h3>
+                  <ul class="flex flex-col gap-1.5 text-body-sm text-on-surface-variant list-disc pl-4">
+                    <li>Rapid full-stack &amp; AI prototyping</li>
+                    <li>Live pitch storytelling for judges</li>
+                    <li>API integration with mentor feedback</li>
+                  </ul>
+                </div>
+                <div class="p-4 rounded-lg bg-surface-container-low border border-outline">
+                  <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface mb-2">Event Highlights</h3>
+                  <ul class="flex flex-col gap-1.5 text-body-sm text-on-surface-variant list-disc pl-4">
+                    <li>₹1,50,000 total prize pool &amp; internships</li>
+                    <li>Midnight snacks, coffee &amp; swag kits</li>
+                    <li>1-on-1 alumni engineering mentorship</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <!-- Agenda Timeline -->
+            <section class="bg-surface border border-outline rounded-xl p-6 flex flex-col gap-5">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Event Agenda</h2>
+              <ol class="relative border-l border-outline ml-3 flex flex-col gap-6">
+                <li class="pl-6 relative">
+                  <span class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-primary ring-4 ring-surface"></span>
+                  <p class="font-label text-label-md text-on-surface tabular-nums">9:00 AM · Mar 14</p>
+                  <p class="font-title text-title-md text-on-surface">Check-in &amp; Opening Keynote</p>
+                  <p class="text-body-sm text-on-surface-variant">Problem statement reveal and team formation mixer.</p>
+                </li>
+                <li class="pl-6 relative">
+                  <span class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-secondary ring-4 ring-surface"></span>
+                  <p class="font-label text-label-md text-on-secondary-container tabular-nums">11:00 AM · Mar 14</p>
+                  <p class="font-title text-title-md text-on-surface">Hacking Begins &amp; Mentor Checkpoints</p>
+                  <p class="text-body-sm text-on-surface-variant">24-hour build sprint across Main Auditorium &amp; Block A labs.</p>
+                </li>
+                <li class="pl-6 relative">
+                  <span class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-success ring-4 ring-surface"></span>
+                  <p class="font-label text-label-md text-on-success-container tabular-nums">10:00 AM · Mar 15</p>
+                  <p class="font-title text-title-md text-on-surface">Final Demos &amp; Awards Ceremony</p>
+                  <p class="text-body-sm text-on-surface-variant">Top 10 teams present live on stage to faculty and alumni judges.</p>
+                </li>
+              </ol>
+            </section>
+
+            <!-- Rules & Venue -->
+            <section class="bg-surface border border-outline rounded-xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mb-2">Rules &amp; Eligibility</h2>
+                <p class="text-body-md text-on-surface-variant">Open to all currently enrolled UG and PG students. Teams of 2–4 members. All code must be written during the 24-hour window.</p>
+              </div>
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mb-2">Venue Information</h2>
+                <p class="text-body-md text-on-surface-variant">Main Auditorium, Academic Block A. High-speed campus Wi-Fi, power strips, and quiet rest zones provided.</p>
+              </div>
+            </section>
+
+            <!-- FAQ Accordions -->
+            <section class="bg-surface border border-outline rounded-xl p-6 flex flex-col gap-3">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface mb-1">Frequently Asked Questions</h2>
+              <details class="border border-outline rounded-lg p-4 group" open>
+                <summary class="font-title text-title-sm text-on-surface cursor-pointer list-none flex items-center justify-between">
+                  <span>Do I need a team before registering?</span>
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+                </summary>
+                <p class="text-body-md text-on-surface-variant mt-2">No! Solo registrants are welcome and will be matched during the 9:30 AM team mixer.</p>
+              </details>
+              <details class="border border-outline rounded-lg p-4">
+                <summary class="font-title text-title-sm text-on-surface cursor-pointer list-none flex items-center justify-between">
+                  <span>Is an account or login required to register?</span>
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+                </summary>
+                <p class="text-body-md text-on-surface-variant mt-2">No account creation is required. Just enter your student ID and campus email in the registration dialog.</p>
+              </details>
+            </section>
+          </div>
+
+          <!-- Right Sticky Registration Card -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-surface border border-outline rounded-xl p-6 flex flex-col gap-5">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Free Entry</span>
+              <span class="font-label text-label-md text-on-secondary-container bg-secondary-container px-2.5 py-0.5 rounded-full tabular-nums">52 seats remaining</span>
+            </div>
+
+            <div class="flex flex-col gap-3 text-body-md">
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-on-surface mt-0.5" aria-hidden="true">calendar_today</span>
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Mar 14 – Mar 15, 2026</p>
+                  <p class="text-body-sm text-on-surface-variant">9:00 AM onwards (24 hours)</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-on-surface mt-0.5" aria-hidden="true">location_on</span>
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Main Auditorium</p>
+                  <p class="text-body-sm text-on-surface-variant">Academic Block A, Central Campus</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-lg bg-surface-container-low border border-outline flex flex-col gap-2.5">
+              <div class="flex items-center justify-between text-label-md font-label tabular-nums">
+                <span class="text-on-surface">248 of 300 registered</span>
+                <span class="text-on-secondary-container">83%</span>
+              </div>
+              <div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+                <div class="h-full bg-secondary rounded-full" style="width: 83%;"></div>
+              </div>
+              <div class="flex items-center gap-2 pt-1">
+                <div class="flex -space-x-2">
+                  <span class="w-7 h-7 rounded-full bg-primary text-on-primary ring-2 ring-surface text-label-sm font-label flex items-center justify-center">DP</span>
+                  <span class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container ring-2 ring-surface text-label-sm font-label flex items-center justify-center">RN</span>
+                  <span class="w-7 h-7 rounded-full bg-surface-container text-on-surface ring-2 ring-surface text-label-sm font-label flex items-center justify-center">KI</span>
+                </div>
+                <span class="text-body-sm text-on-surface-variant">Joined by Diya, Rohan &amp; 245 others</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <button type="button" id="open-register-modal" class="w-full py-3 px-5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                Register Now
+              </button>
+              <button type="button" id="add-calendar-btn" class="w-full py-2.5 px-4 rounded-md bg-surface border border-outline hover:bg-surface-container-low text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event</span>
+                <span>Add to Calendar</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Related Events -->
+        <section class="flex flex-col gap-4 pt-2">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Related Events</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <a href="../explore-events/ExploreEvents.html" class="bg-surface border border-outline rounded-xl p-5 hover:border-primary transition-colors flex items-center gap-4">
+              <img src="images/image_2.png" alt="GenAI &amp; Robotics Lab" class="w-20 h-20 rounded-lg object-cover shrink-0">
+              <div>
+                <span class="text-label-sm font-label text-on-secondary-container">Workshops</span>
+                <h3 class="font-title text-title-md text-on-surface">GenAI &amp; Robotics Lab</h3>
+                <p class="text-body-sm text-on-surface-variant">Mar 25, 2026 · 57/60 registered</p>
+              </div>
+            </a>
+            <a href="../explore-events/ExploreEvents.html" class="bg-surface border border-outline rounded-xl p-5 hover:border-primary transition-colors flex items-center gap-4">
+              <img src="images/image_3.png" alt="Startup Summit" class="w-20 h-20 rounded-lg object-cover shrink-0">
+              <div>
+                <span class="text-label-sm font-label text-on-surface-variant">Business</span>
+                <h3 class="font-title text-title-md text-on-surface">Startup Summit 2026</h3>
+                <p class="text-body-sm text-on-surface-variant">Mar 22, 2026 · 156/200 registered</p>
+              </div>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Registration Modal -->
+  <dialog id="register-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="bg-surface text-on-surface border border-outline rounded-xl p-6 max-w-md w-full shadow-xl backdrop:bg-on-surface/40">
+    <div id="reg-form-view">
+      <header class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <h2 class="font-title text-title-lg text-on-surface">Register for HackFest 2026</h2>
+          <p class="text-body-sm text-on-surface-variant mt-1">Instant seat confirmation — no login required.</p>
+        </div>
+        <button type="button" id="close-reg-modal" aria-label="Close dialog" class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="reg-form" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Full Name</span>
+          <input type="text" required placeholder="e.g., Aarav Sharma" class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 focus:outline-none">
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Student ID</span>
+            <input type="text" required placeholder="23B1042" class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Academic Year</span>
+            <select required class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20">
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option selected>3rd Year</option>
+              <option>4th Year</option>
+              <option>Postgraduate</option>
+            </select>
+          </label>
+        </div>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Email Address</span>
+          <input type="email" required placeholder="aarav.s@campus.edu.in" class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Department</span>
+          <select required class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20">
+            <option>Computer Science &amp; Engineering</option>
+            <option>Electrical Engineering</option>
+            <option>Mechanical Engineering</option>
+            <option>Design (IDC)</option>
+            <option>Management Studies</option>
+          </select>
+        </label>
+
+        <footer class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" id="cancel-reg-btn" class="px-4 py-2.5 rounded-md border border-outline bg-surface hover:bg-surface-container-low font-label text-label-lg">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg">Complete Registration</button>
+        </footer>
+      </form>
+    </div>
+
+    <!-- Success State -->
+    <div id="reg-success-view" hidden class="py-4 flex flex-col items-center text-center gap-4">
+      <span class="w-14 h-14 rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[32px]" aria-hidden="true">check_circle</span>
+      </span>
+      <h2 class="font-headline text-headline-sm text-on-surface">You&#39;re Registered!</h2>
+      <p class="text-body-md text-on-surface-variant">Your pass for <strong>HackFest 2026</strong> (Seat #249) has been confirmed. See you on Mar 14 at Main Auditorium.</p>
+      <button type="button" id="done-reg-btn" class="w-full py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg">Done</button>
+    </div>
+  </dialog>
+
+  <script>
+    const modal = document.getElementById('register-modal');
+    const formView = document.getElementById('reg-form-view');
+    const successView = document.getElementById('reg-success-view');
+    document.getElementById('open-register-modal')?.addEventListener('click', () => {
+      formView.hidden = false;
+      successView.hidden = true;
+      modal.showModal();
+    });
+    document.getElementById('close-reg-modal')?.addEventListener('click', () => modal.close());
+    document.getElementById('cancel-reg-btn')?.addEventListener('click', () => modal.close());
+    document.getElementById('done-reg-btn')?.addEventListener('click', () => modal.close());
+    document.getElementById('reg-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formView.hidden = true;
+      successView.hidden = false;
+    });
+  </script>
+
+
+</body></html>

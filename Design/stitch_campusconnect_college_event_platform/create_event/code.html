@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create a New Event — CampusConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#18181B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#27272A',
+        'primary-container': '#F4F4F5',
+        'on-primary-container': '#18181B',
+        'secondary': '#FF5C35',
+        'on-secondary': '#171717',
+        'secondary-hover': '#E84E28',
+        'secondary-container': '#FFF0EB',
+        'on-secondary-container': '#9A2B11',
+        'background': '#FAFAF9',
+        'on-background': '#171717',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-container-low': '#F5F5F4',
+        'surface-container': '#F0F0EE',
+        'surface-container-high': '#E8E8E6',
+        'on-surface-variant': '#636360',
+        'outline': '#E8E8E6',
+        'outline-variant': '#D4D4D0',
+        'success': '#16825D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#F59E0B',
+        'on-warning': '#171717',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'info': '#27272A',
+        'info-container': '#F4F4F5',
+        'on-info-container': '#18181B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.005em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Organizer Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 shrink-0 bg-surface border-r border-outline min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-5 flex items-center justify-between border-b border-outline">
+          <a href="../organizer-dashboard/OrganizerDashboard.html" class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-md bg-primary inline-flex items-center justify-center text-on-primary shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15.5 6.5C14.1 5.2 12.2 4.5 10.2 4.5C6.2 4.5 3 7.7 3 11.7C3 15.7 6.2 18.9 10.2 18.9C12.2 18.9 14.1 18.2 15.5 16.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+                <path d="M20.5 8.5C19.4 7.5 17.9 6.9 16.3 6.9C12.9 6.9 10.2 9.6 10.2 13C10.2 16.4 12.9 19.1 16.3 19.1C17.9 19.1 19.4 18.5 20.5 17.5" stroke="#FF5C35" stroke-width="2.4" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tracking-tight">CampusConnect</span>
+          </a>
+        </div>
+
+        <nav aria-label="Organizer navigation" class="p-3 flex flex-col gap-1">
+          <a href="../organizer-dashboard/OrganizerDashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../organizer-dashboard/OrganizerDashboard.html#my-events" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
+            <span>My Events</span>
+          </a>
+          <a href="../create-event/CreateEvent.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+            <span>Create Event</span>
+          </a>
+          <a href="../event-participants/EventParticipants.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span>Participants</span>
+          </a>
+          <a href="../organizer-dashboard/OrganizerDashboard.html#analytics" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+            <span>Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline">
+        <div class="flex items-center gap-3 px-1">
+          <div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container font-title text-title-sm flex items-center justify-center shrink-0">DP</div>
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-on-surface">Diya Patel</p>
+            <p class="text-body-sm text-on-surface-variant">Web &amp; Coding Club</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-surface border-b border-outline px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <a href="../organizer-dashboard/OrganizerDashboard.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-outline bg-surface hover:bg-surface-container-low text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Back</span>
+          </a>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Create Event</h1>
+        </div>
+
+        <div role="tablist" aria-label="Role switcher" class="inline-flex items-center gap-1 p-1 bg-surface-container rounded-md border border-outline">
+          <a href="../student-dashboard/StudentDashboard.html" role="tab" aria-selected="false" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-on-surface hover:text-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+            <span class="hidden sm:inline">Student</span>
+          </a>
+          <a href="../organizer-dashboard/OrganizerDashboard.html" role="tab" aria-selected="true" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">calendar_month</span>
+            <span class="hidden sm:inline">Organizer</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html" role="tab" aria-selected="false" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-on-surface hover:text-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shield</span>
+            <span class="hidden sm:inline">Admin</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <div>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Create a New Event</h2>
+          <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-variant mt-1">Bring your next campus experience to life.</p>
+        </div>
+
+        <form id="create-event-form" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Form Sections -->
+          <div class="lg:col-span-8 flex flex-col gap-6">
+            <!-- Section 1: Event Information -->
+            <section class="bg-surface border border-outline rounded-xl p-6 flex flex-col gap-4">
+              <h3 class="font-title text-title-lg text-on-surface">1. Event Information</h3>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Event Title</span>
+                <input id="input-title" type="text" value="Spring AI Builders Jam" class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 focus:outline-none">
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Category</span>
+                  <select id="input-category" class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20">
+                    <option selected>Technology</option>
+                    <option>Cultural</option>
+                    <option>Workshops</option>
+                    <option>Business</option>
+                    <option>Music</option>
+                    <option>Sports</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Organizer / Club Name</span>
+                  <input id="input-org" type="text" value="Web &amp; Coding Club" class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 focus:outline-none">
+                </label>
+              </div>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Event Description</span>
+                <textarea rows="4" class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 focus:outline-none">An interactive hands-on afternoon building practical LLM tools for campus life. Open to all branches and skill levels.</textarea>
+              </label>
+            </section>
+
+            <!-- Section 2: Event Cover -->
+            <section class="bg-surface border border-outline rounded-xl p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-lg text-on-surface">2. Event Cover</h3>
+                <div class="flex items-center gap-2">
+                  <button type="button" class="px-3 py-1.5 rounded-md border border-outline bg-surface hover:bg-surface-container-low font-label text-label-md text-on-surface">Replace</button>
+                  <button type="button" class="px-3 py-1.5 rounded-md bg-error-container text-on-error-container font-label text-label-md">Remove</button>
+                </div>
+              </div>
+              <div class="border-2 border-dashed border-outline-variant rounded-xl p-4 bg-surface-container-low flex flex-col sm:flex-row items-center gap-4">
+                <img src="images/image_1.png" alt="Selected event cover preview" class="w-full sm:w-48 h-32 rounded-lg object-cover shrink-0">
+                <div class="flex flex-col gap-1">
+                  <div class="inline-flex items-center gap-2 text-on-surface font-label text-label-lg">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_upload</span>
+                    <span>Drag &amp; drop cover image or click to upload</span>
+                  </div>
+                  <p class="text-body-sm text-on-surface-variant">Recommended 16:9 landscape JPG or PNG, up to 5 MB.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 3: Date & Location -->
+            <section class="bg-surface border border-outline rounded-xl p-6 flex flex-col gap-4">
+              <h3 class="font-title text-title-lg text-on-surface">3. Date &amp; Location</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Start Date</span>
+                  <input id="input-date" type="date" value="2026-04-10" class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">End Date</span>
+                  <input type="date" value="2026-04-10" class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Start Time</span>
+                  <input type="time" value="14:00" class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">End Time</span>
+                  <input type="time" value="18:00" class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20">
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Venue</span>
+                  <input id="input-venue" type="text" value="Tinkerers&#39; Lab, Block B" class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Event Format</span>
+                  <select class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20">
+                    <option selected>Offline (On Campus)</option>
+                    <option>Online (Virtual)</option>
+                    <option>Hybrid</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+
+            <!-- Section 4: Registration Settings -->
+            <section class="bg-surface border border-outline rounded-xl p-6 flex flex-col gap-4">
+              <h3 class="font-title text-title-lg text-on-surface">4. Registration Settings</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Max Participants</span>
+                  <input id="input-cap" type="number" value="120" class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md tabular-nums focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Registration Deadline</span>
+                  <input type="date" value="2026-04-08" class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Entry Type</span>
+                  <select class="px-3.5 py-2.5 rounded-md border border-outline bg-surface text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20">
+                    <option selected>Free Entry</option>
+                    <option>Paid Ticket</option>
+                  </select>
+                </label>
+              </div>
+              <label class="flex items-center justify-between p-3.5 rounded-lg bg-surface-container-low border border-outline cursor-pointer">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Enable Student Registration</p>
+                  <p class="text-body-sm text-on-surface-variant">Allow students to reserve seats immediately upon publishing</p>
+                </div>
+                <input type="checkbox" checked class="w-5 h-5 rounded-sm text-primary border-outline-variant focus:ring-primary">
+              </label>
+            </section>
+          </div>
+
+          <!-- Right Column: Live Preview & Checklist -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-6">
+            <div class="bg-surface border border-outline rounded-xl p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-variant">Live Event Card Preview</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Preview</span>
+              </div>
+              <article class="border border-outline rounded-xl overflow-hidden bg-surface">
+                <img src="images/image_1.png" alt="Live preview cover" class="w-full h-40 object-cover">
+                <div class="p-4 flex flex-col gap-2">
+                  <span id="preview-cat" class="self-start px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Technology</span>
+                  <h4 id="preview-title" class="font-title text-title-md text-on-surface">Spring AI Builders Jam</h4>
+                  <p id="preview-venue" class="text-body-sm text-on-surface-variant">Apr 10, 2026 · Tinkerers&#39; Lab, Block B</p>
+                  <p id="preview-cap" class="text-label-md font-label text-on-surface tabular-nums pt-1">0 / 120 seats filled</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="bg-surface border border-outline rounded-xl p-5 flex flex-col gap-3">
+              <h4 class="font-title text-title-md text-on-surface">Publishing Checklist</h4>
+              <ul class="flex flex-col gap-2 text-body-sm text-on-surface">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span><span>Event title &amp; category set</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span><span>Cover image uploaded</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span><span>Date, time &amp; campus venue confirmed</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span><span>Capacity &amp; registration rules active</span></li>
+              </ul>
+            </div>
+          </aside>
+        </form>
+
+        <!-- Bottom Action Bar -->
+        <div class="bg-surface border border-outline rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <a href="../organizer-dashboard/OrganizerDashboard.html" class="px-4 py-2.5 rounded-md border border-outline bg-surface hover:bg-surface-container-low text-on-surface font-label text-label-lg">Cancel</a>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" class="px-4 py-2.5 rounded-md border border-outline bg-surface hover:bg-surface-container-low text-on-surface font-label text-label-lg">Save as Draft</button>
+            <a href="../event-details/EventDetails.html" class="px-4 py-2.5 rounded-md border border-outline bg-surface hover:bg-surface-container-low text-on-surface font-label text-label-lg">Preview Event</a>
+            <button type="button" id="publish-btn" class="px-6 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors">Publish Event</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Publish Success Modal -->
+  <dialog id="publish-modal" class="bg-surface text-on-surface border border-outline rounded-xl p-6 max-w-md w-full shadow-xl backdrop:bg-on-surface/40">
+    <div class="flex flex-col items-center text-center gap-4 py-2">
+      <span class="w-14 h-14 rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[32px]" aria-hidden="true">celebration</span>
+      </span>
+      <h2 class="font-headline text-headline-sm text-on-surface">Event Published!</h2>
+      <p class="text-body-md text-on-surface-variant"><strong>Spring AI Builders Jam</strong> is now live on Explore Events and open for student registration.</p>
+      <div class="flex items-center gap-3 w-full pt-2">
+        <a href="../organizer-dashboard/OrganizerDashboard.html" class="flex-1 py-2.5 rounded-md border border-outline text-center font-label text-label-lg text-on-surface hover:bg-surface-container-low">Dashboard</a>
+        <a href="../event-details/EventDetails.html" class="flex-1 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-center font-label text-label-lg text-on-primary">View Event</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const titleIn = document.getElementById('input-title');
+    const catIn = document.getElementById('input-category');
+    const venueIn = document.getElementById('input-venue');
+    const capIn = document.getElementById('input-cap');
+    titleIn?.addEventListener('input', () => document.getElementById('preview-title').textContent = titleIn.value || 'Untitled Event');
+    catIn?.addEventListener('change', () => document.getElementById('preview-cat').textContent = catIn.value);
+    venueIn?.addEventListener('input', () => document.getElementById('preview-venue').textContent = 'Apr 10, 2026 · ' + (venueIn.value || 'Campus Venue'));
+    capIn?.addEventListener('input', () => document.getElementById('preview-cap').textContent = '0 / ' + (capIn.value || '0') + ' seats filled');
+    document.getElementById('publish-btn')?.addEventListener('click', () => document.getElementById('publish-modal').showModal());
+  </script>
+
+
+</body></html>
