@@ -33,7 +33,7 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/**', respond);
   await page.route('**/rest/v1/**', respond);
   await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 15000 });
-  await expect(page.getByRole('heading', { name: 'Hey, student.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Your campus\./ })).toBeVisible();
 });
 
 test('student registration, full capacity, user switching, and cancellation', async ({ page }) => {
@@ -55,6 +55,7 @@ test('organizer creates, edits, views applicants, closes, and deletes events', a
   await page.getByRole('button', { name: 'Register now', exact: true }).click();
   await expect(page.getByRole('status').filter({ hasText: 'You’re registered' })).toBeVisible();
   await page.getByRole('button', { name: 'Organizer', exact: true }).click();
+  await page.getByRole('button', { name: 'All Events', exact: true }).click();
   await page.getByRole('button', { name: 'Manage event' }).click();
   await expect(page.getByRole('cell').filter({ hasText: student.email })).toBeVisible();
   await page.getByRole('button', { name: 'Edit event', exact: true }).click();
@@ -67,12 +68,13 @@ test('organizer creates, edits, views applicants, closes, and deletes events', a
   await expect(page.getByRole('button', { name: 'Close event', exact: true })).toBeDisabled();
   await page.getByRole('button', { name: 'Delete event', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Delete event', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'No events yet' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'No events yet' }).first()).toBeVisible();
   expect(data.registrations).toHaveLength(0);
   await page.getByRole('button', { name: 'Create event', exact: true }).last().click();
   await page.getByLabel('Event title').fill('New campus workshop');
   await page.getByLabel('Seat capacity').fill('20');
   await page.getByRole('button', { name: 'Publish event' }).click();
+  await page.getByRole('button', { name: 'All Events', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'New campus workshop' })).toBeVisible();
   expect(data.events[0].organizer_id).toBe(org.id);
 });
