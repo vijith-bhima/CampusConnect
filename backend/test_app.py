@@ -80,17 +80,33 @@ class RegistrationTests(unittest.TestCase):
     def test_deregister_deletes_matching_registration(self):
         registration_id = str(uuid4())
         row = {"id": registration_id, **self.body, "created_at": "2026-01-01T00:00:00Z"}
-        query = self.table.delete.return_value
+        query = self.table
         query.eq.return_value = query
         query.select.return_value = query
-        query.execute.return_value = SimpleNamespace(data=[row])
+        query.limit.return_value = query
+        query.execute.side_effect = [SimpleNamespace(data=[{"id": registration_id}]), SimpleNamespace(data=None), SimpleNamespace(data=[])]
+        query.delete.return_value = query
         response = self.client.delete(
             f"/api/registrations/{registration_id}?user_id={self.body['user_id']}"
         )
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json["id"], registration_id)
-        self.table.delete.assert_called_once_with()
+        query.delete.assert_called_once_with()
         self.assertEqual(query.eq.call_count, 2)
+
+    def test_deregister_reports_rls_block_when_row_is_still_visible(self):
+        registration_id = str(uuid4())
+        query = self.table
+        query.eq.return_value = query
+        query.select.return_value = query
+        query.limit.return_value = query
+        query.execute.side_effect = [SimpleNamespace(data=[{"id": registration_id}]), SimpleNamespace(data=None), SimpleNamespace(data=[{"id": registration_id}])]
+        query.delete.return_value = query
+        response = self.client.delete(
+            f"/api/registrations/{registration_id}?user_id={self.body['user_id']}"
+        )
+        self.assertEqual(response.status_code, 403)
+        self.assertIn("row-level security", response.json["error"])
 
 
 class StartupTests(unittest.TestCase):

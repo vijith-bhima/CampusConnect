@@ -140,14 +140,15 @@ def deregister(registration_id):
     if not user_id:
         return {"error": "Provide a valid user_id UUID in the query string"}, 400
 
-    result = (
-        supabase.table("registrations").delete()
-        .eq("id", str(registration_id)).eq("user_id", user_id)
-        .select(REGISTRATION).execute()
-    )
-    if not result.data:
+    query = supabase.table("registrations").eq("id", str(registration_id)).eq("user_id", user_id)
+    existing = query.select("id").limit(1).execute().data
+    if not existing:
         return {"error": "Registration not found or could not be deleted"}, 404
-    return jsonify(result.data[0])
+    query.delete().execute()
+    still_exists = query.select("id").limit(1).execute().data
+    if still_exists:
+        return {"error": "Supabase row-level security blocked this cancellation. Add a DELETE policy for the registrations table before retrying."}, 403
+    return {"id": str(registration_id), "user_id": user_id, "deleted": True}
 
 
 @app.get("/api/me/registrations")
